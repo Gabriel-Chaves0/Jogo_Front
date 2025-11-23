@@ -48,6 +48,26 @@ async def websocket_endpoint(websocket: WebSocket):
                         await conn.send_json(state_msg)
                     except Exception:
                         pass
+            elif payload.get("type") == "set_name":
+                player = manager.symbol_of(websocket)
+                if not player:
+                    await websocket.send_json({"type": "error", "reason": "unknown_player"})
+                    continue
+                
+                player_name = payload.get("name")
+                if player_name:
+                    manager.player_names[player] = player_name
+                    # Atualiza os nomes no jogo
+                    player_names = manager.get_player_names()
+                    game.names = {"x": player_names.get("X", "Jogador X"), "o": player_names.get("O", "Jogador O")}
+                    
+                    # Notifica todos os jogadores sobre a atualização
+                    state_msg = {"type": "state", "state": game.to_dict()}
+                    for conn in manager.all().values():
+                        try:
+                            await conn.send_json(state_msg)
+                        except Exception:
+                            pass
             elif payload.get("type") == "reset":
                 game.reset()
                 for conn in manager.all().values():

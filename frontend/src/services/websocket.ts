@@ -15,7 +15,8 @@ export type WSMessage =
 
 export type WSCommand =
   | { type: "move"; board: number; cell: number }
-  | { type: "reset" };
+  | { type: "reset" }
+  | { type: "set_name"; name: string };
 
 export class GameWebSocketService {
   private ws: WebSocket | null = null;
@@ -131,6 +132,10 @@ export class GameWebSocketService {
 
   sendReset() {
     this.send({ type: "reset" });
+  }
+
+  sendPlayerName(name: string) {
+    this.send({ type: "set_name", name });
   }
 
   private send(command: WSCommand) {

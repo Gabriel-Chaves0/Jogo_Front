@@ -41,6 +41,8 @@ export default function Game() {
 
     gameWebSocket.onPlayerAssigned = (player: string) => {
       setAssignedPlayer(player);
+      // Envia o nome do jogador após ser atribuído
+      gameWebSocket.sendPlayerName(playerName);
     };
 
     gameWebSocket.onError = (errorMsg: string) => {
@@ -95,8 +97,19 @@ export default function Game() {
   };
 
   const getPlayerName = (player: string) => {
-    if (player === assignedPlayer) return playerName;
-    return `Oponente`;
+    if (!gameState) return player;
+
+    if (player === assignedPlayer) {
+      return playerName;
+    } else {
+      // Retorna o nome real do oponente do estado do jogo
+      const opponentSymbol = assignedPlayer === "X" ? "O" : "X";
+      if (opponentSymbol === "X") {
+        return gameState.names.x;
+      } else {
+        return gameState.names.o;
+      }
+    }
   };
 
   const renderConnectionStatus = () => {
@@ -231,12 +244,8 @@ export default function Game() {
           </div>
 
           <div className="players-inline">
-            <div className="pill">
-              X — {assignedPlayer === "X" ? playerName : "Oponente"}
-            </div>
-            <div className="pill">
-              O — {assignedPlayer === "O" ? playerName : "Oponente"}
-            </div>
+            <div className="pill">X — {gameState.names.x}</div>
+            <div className="pill">O — {gameState.names.o}</div>
           </div>
         </div>
 
