@@ -18,10 +18,9 @@ class ConnectionManager:
     
     async def connect(self, websocket: WebSocket):
         if len(self.connections) >= 2:
-            await websocket.accept()
-            await websocket.close(code=1000, reason="room_full")
             return None
         
+        await websocket.accept()
         assigned = "X" if "X" not in self.connections.values() else "O"
         self.connections[websocket] = assigned
         return assigned

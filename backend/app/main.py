@@ -12,7 +12,6 @@ game = UltimateTicTacToe()
 @app.websocket("/ws/game")
 async def websocket_endpoint(websocket: WebSocket):
     
-    await websocket.accept()
     assigned = await manager.connect(websocket)
 
     if not assigned:

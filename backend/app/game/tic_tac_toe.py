@@ -42,7 +42,7 @@ class UltimateTicTacToe:
         for a,b,c in wins:
             if arr[a] and arr[a] == arr[b] and arr[a] == arr[c]:
                 return arr[a]
-            return None
+        return None
     
     def check_small_board_winner(self, board_index: int) -> Optional[str]:
         board = self.small_boards[board_index]
