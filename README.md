@@ -1,48 +1,92 @@
-# 🎮 Ultimate Tic-Tac-Toe
+# 🎮 Ultimate Tic-Tac-Toe Multiplayer
 
-Uma versão aprimorada e estilizada do clássico **Jogo da Velha**, com um tabuleiro 9×9 dividido em 9 sub-tabuleiros 3×3. O objetivo é conquistar os pequenos tabuleiros para vencer o tabuleiro maior.
+## 📋 Como executar o projeto
 
----
+### Backend (FastAPI + WebSocket)
 
-## 🧩 Regras do Jogo
-
-- O jogo é disputado entre **X** e **O**.  
-- Cada jogada define **qual sub-tabuleiro** o próximo jogador deve usar.  
-  - Exemplo: se você jogar na posição 4 de um sub-tabuleiro, o próximo jogador deve jogar no sub-tabuleiro 4.  
-- Se o sub-tabuleiro direcionado já estiver vencido ou empatado, o próximo jogador pode jogar **em qualquer outro disponível**.  
-- **Vitória local:** vence o sub-tabuleiro quem fizer uma linha, coluna ou diagonal (3 em linha).  
-- **Empate local:** se der empate em um sub-tabuleiro, ele **vale para ambos os jogadores (X·O)**.  
-- **Vitória global:** vence o jogo quem conquistar 3 sub-tabuleiros (ou empates) alinhados no tabuleiro grande.
-
----
-
-## 💻 Tecnologias
-
-- **HTML5** — Estrutura da aplicação  
-- **CSS3** — Estilo moderno e minimalista (tema escuro)  
-- **JavaScript** — Lógica do jogo e interatividade
-
----
-
-## 🧱 Estrutura do Projeto
-
-```
-Ultimate-TicTacToe/
-│
-├── index.html      # Estrutura principal e lógica JS
-├── styles.css      # Estilos separados (tema escuro moderno)
-└── README.md       # Documentação do projeto
+```bash
+cd backend
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-## 🚀 Como Executar
+### Frontend (React + Vite)
 
-1. Baixe os arquivos `index.html` e `styles.css`  
-2. Coloque ambos na mesma pasta  
-3. Abra o arquivo **index.html** em seu navegador favorito  
-4. Divirta-se jogando!
+```bash
+cd frontend
+npm install  # primeira vez apenas
+npm run dev
+```
 
----
+## 🌐 URLs de acesso
+
+- **Frontend**: `http://localhost:5173`
+- **Backend API**: `http://localhost:8000`
+- **WebSocket**: `ws://localhost:8000/ws/game`
+
+## 🎯 Como jogar
+
+1. **Login**: Acesse `http://localhost:5173` e digite seu nome
+2. **Multiplayer**: Abra outra aba/janela e faça login com outro nome
+3. **Jogo**: O primeiro jogador será X, o segundo será O
+4. **Regras**:
+   - Jogue em uma célula para definir o próximo sub-tabuleiro
+   - Vença sub-tabuleiros para conquistar o tabuleiro maior
+   - Empates em sub-tabuleiros valem para ambos os jogadores
+   - Vence quem conquistar 3 sub-tabuleiros alinhados
+
+## 🏗️ Arquitetura
+
+### Backend (Python)
+
+- **FastAPI**: Framework web moderno e rápido
+- **WebSocket**: Comunicação em tempo real entre jogadores
+- **Gerenciador de conexões**: Controla as sessões dos jogadores
+- **Lógica do jogo**: Ultimate Tic-Tac-Toe completa
+
+### Frontend (React + TypeScript)
+
+- **React Router**: Navegação entre login e jogo
+- **WebSocket Service**: Cliente WebSocket para comunicação
+- **Componentes**:
+  - `Login`: Tela de entrada com nome do jogador
+  - `Game`: Interface principal do jogo
+- **CSS**: Tema escuro moderno com animações
+
+## 📁 Estrutura de arquivos
+
+```yaml
+├── backend/
+│   ├── app/
+│   │   ├── main.py              # Servidor FastAPI
+│   │   ├── game/
+│   │   │   └── tic_tac_toe.py   # Lógica do jogo
+│   │   └── services/
+│   │       └── connection_manager.py # Gerenciamento WebSocket
+│   └── pyproject.toml
+└── frontend/
+    ├── src/
+    │   ├── components/
+    │   │   ├── Login.tsx        # Tela de login
+    │   │   └── Game.tsx         # Interface do jogo
+    │   ├── services/
+    │   │   └── websocket.ts     # Cliente WebSocket
+    │   ├── App.tsx              # Roteamento
+    │   └── index.css            # Estilos globais
+    └── package.json
+```
+
+## 🔧 Recursos implementados
+
+- ✅ **Multiplayer em tempo real** via WebSocket
+- ✅ **Reconexão automática** em caso de perda de conexão
+- ✅ **Interface responsiva** com tema escuro
+- ✅ **Animações SVG** para X e O
+- ✅ **Estatísticas em tempo real** por sub-tabuleiro
+- ✅ **Modal de vitória** com estatísticas da partida
+- ✅ **Indicador de status** da conexão
+- ✅ **Validação completa** de jogadas
+- ✅ **Tratamento de erros** com mensagens amigáveis
 
 ## 🏆 Créditos
 
-Desenvolvido por **Gabriel Chaves** e **Lucas Brito** como projeto de aprimoramento do jogo da velha, com foco em **design moderno**, **regras expandidas** e **interatividade aprimorada**.
+Desenvolvido por **Gabriel Chaves** e **Lucas Brito** como projeto de aprimoramento do jogo da velha.
