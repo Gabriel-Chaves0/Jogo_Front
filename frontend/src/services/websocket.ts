@@ -1,3 +1,5 @@
+import contants from "../constants";
+
 export type GameState = {
   names: { x: string; o: string };
   current_player: string;
@@ -33,7 +35,7 @@ export class GameWebSocketService {
     status: "connecting" | "connected" | "disconnected"
   ) => void = () => {};
 
-  connect(url: string = "ws://localhost:8000/ws/game") {
+  connect(url: string = `${contants.WEBSOCKET_URL}/ws/game`) {
     if (this.ws?.readyState === WebSocket.OPEN) {
       return;
     }
